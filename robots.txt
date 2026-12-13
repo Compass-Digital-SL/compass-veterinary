@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://compass-veterinary.vercel.app/sitemap.xml

@@ -1,0 +1,11 @@
+{
+  "name": "compass-veterinary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pawheight, a Compass Digital concept landing page for a veterinary clinic. Static site, no build step.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}

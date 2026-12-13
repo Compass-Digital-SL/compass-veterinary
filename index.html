@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pawheight: a vet visit told at paw height, in 3D</title>
+<meta name="description" content="Pawheight is a fictional Colombo vet clinic, a Compass Digital concept. Follow Biscuit the dog through one visit in 3D, then request a visit for your pet.">
+<link rel="canonical" href="https://compass-veterinary.vercel.app/">
+<meta name="theme-color" content="#FFD35C">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://compass-veterinary.vercel.app/">
+<meta property="og:title" content="Pawheight: a vet visit told at paw height">
+<meta property="og:description" content="A Compass Digital concept: one vet visit told by Biscuit the dog, in 3D, from the car to the grass at home.">
+<meta property="og:image" content="https://compass-veterinary.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bagel-fat-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"Pawheight","url":"https://compass-veterinary.vercel.app/"},
+{"@type":"Organization","name":"Pawheight","url":"https://compass-veterinary.vercel.app/","description":"Pawheight is a fictional veterinary clinic, a Compass Digital portfolio concept. It is not a real business and offers no services."}
+]}
+</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.bundle.min.js"}}</script>
+<script type="module" src="script.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top" translate="no" aria-label="Pawheight, back to the top">
+    <svg class="mark-paw" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><circle cx="7" cy="13" r="3.2"/><circle cx="12.5" cy="8" r="3.2"/><circle cx="19.5" cy="8" r="3.2"/><circle cx="25" cy="13" r="3.2"/></svg>
+    <span>Pawheight</span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<nav id="menu" class="menu" aria-label="Chapters" hidden>
+  <p class="menu-hint">Or click the tags hanging in the scene.</p>
+  <ol>
+    <li><a href="#ch1">The car</a></li>
+    <li><a href="#ch2">The waiting room</a></li>
+    <li><a href="#ch3">The table</a></li>
+    <li><a href="#ch4">Ears, eyes, teeth</a></li>
+    <li><a href="#ch5">The tiny pinch</a></li>
+    <li><a href="#ch6">Home</a></li>
+  </ol>
+  <ul class="menu-more">
+    <li><a href="#care">What a visit can include</a></li>
+    <li><a href="#patients">Faces from the waiting room</a></li>
+    <li><a class="menu-book" href="#book">Request a visit</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <div id="story" class="story">
+    <div class="stage" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <p class="mood" id="mood"><span class="mood-hole"></span><span>I feel <b id="mood-word">curious</b></span></p>
+      <p class="drag-hint">Move your pointer. I'm watching it.</p>
+    </div>
+
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <h1 id="hero-title">Vet care in Colombo, told from paw height</h1>
+        <p class="lead">I'm Biscuit. Humans call it a check-up. Scroll down and I'll walk you through one visit at Pawheight, the way it looks from down here.</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#book">Request a visit</a>
+          <a class="btn btn-quiet" href="#ch1">Walk with me</a>
+        </div>
+        <p class="concept-note">Pawheight is a fictional clinic, a Compass Digital portfolio concept. Biscuit is a made-up dog.</p>
+      </div>
+      <img class="hero-still" src="https://images.unsplash.com/photo-1774440865596-7b6e81f6ae2e?w=1400&q=75&auto=format&fit=crop" width="1400" height="933" alt="A person's hands holding the face of a beagle puppy" fetchpriority="high" crossorigin="anonymous">
+    </section>
+
+    <section id="ch1" class="chapter" data-mood="nervous" aria-labelledby="ch1-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">1 of 6</p>
+        <h2 id="ch1-t">The car</h2>
+        <p>The car smells like “somewhere”. My ears go flat before we've even left the lane, and I check twice that my human is still there.</p>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1559190394-df5a28aab5c5?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A golden cocker spaniel looking out of a car window with its ears blowing" crossorigin="anonymous">
+      </article></div>
+    </section>
+
+    <section id="ch2" class="chapter" data-mood="sniffy" aria-labelledby="ch2-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">2 of 6</p>
+        <h2 id="ch2-t">The waiting room</h2>
+        <p>So many new smells in one room. Somebody has put a water bowl exactly where my nose wanted to go, and nobody rushes me.</p>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1644675272883-0c4d582528d8?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A man in a face mask sitting beside his dog" crossorigin="anonymous">
+      </article></div>
+    </section>
+
+    <section id="ch3" class="chapter" data-mood="unsure" aria-labelledby="ch3-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">3 of 6</p>
+        <h2 id="ch3-t">The table</h2>
+        <p>Up on the table the floor goes far away. A stranger with kind hands lets me sniff her first, then says my name like she already knew it.</p>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1770836037289-e00e5f351d11?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A vet examining a dog on an examination table" crossorigin="anonymous">
+      </article></div>
+    </section>
+
+    <section id="ch4" class="chapter" data-mood="curious" aria-labelledby="ch4-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">4 of 6</p>
+        <h2 id="ch4-t">Ears, eyes, teeth</h2>
+        <p>She looks in my ears, shines a little light in my eyes and counts my teeth while I wriggle. Then she tells my human what she saw, in words I mostly ignore.</p>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1770836037816-4445dbd449fd?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A vet checking a dachshund's teeth" crossorigin="anonymous">
+      </article></div>
+    </section>
+
+    <section id="ch5" class="chapter" data-mood="brave" aria-labelledby="ch5-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">5 of 6</p>
+        <h2 id="ch5-t">The tiny pinch</h2>
+        <p>A small pinch at my shoulder and a treat before I could decide to mind. My human says that was the vaccination. I say it was the treat.</p>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1770836037275-38b44e4b101f?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A vet giving an injection to a small dog" crossorigin="anonymous">
+      </article></div>
+    </section>
+
+    <section id="ch6" class="chapter" data-mood="proud" aria-labelledby="ch6-t">
+      <div class="wrap"><article class="card">
+        <p class="card-no">6 of 6</p>
+        <h2 id="ch6-t">Home</h2>
+        <p>Back on the grass with a fresh note on my chart and a story for the dog next door. Your pet's turn next.</p>
+        <a class="btn btn-main" href="#book">Request a visit for your pet</a>
+        <img class="card-photo" loading="lazy" src="https://images.unsplash.com/photo-1621371236495-1520d8dc72a5?w=900&h=600&q=75&auto=format&fit=crop" width="900" height="600" alt="A brown short-coated dog standing on green grass" crossorigin="anonymous">
+      </article></div>
+    </section>
+  </div>
+
+  <section id="care" class="care" aria-labelledby="care-t">
+    <div class="wrap">
+      <h2 id="care-t">What a visit can include</h2>
+      <p class="sample-note" data-sample>Sample service list for a concept clinic. A real clinic would set its own services, and no prices are shown.</p>
+      <ul class="care-list" data-sample>
+        <li class="care-row" tabindex="0"><span class="care-name">Check-ups</span><span class="care-line">Nose to tail, at your pet's pace</span><img loading="lazy" src="https://images.unsplash.com/photo-1770836037793-95bdbf190f71?w=700&h=520&q=75&auto=format&fit=crop" width="700" height="520" alt="A vet examining a black and tan dachshund" crossorigin="anonymous"></li>
+        <li class="care-row" tabindex="0"><span class="care-name">Vaccinations</span><span class="care-line">With a reminder for the next one</span><img loading="lazy" src="https://images.unsplash.com/photo-1770836037275-38b44e4b101f?w=700&h=520&q=75&auto=format&fit=crop" width="700" height="520" alt="A vet giving an injection to a small dog" crossorigin="anonymous"></li>
+        <li class="care-row" tabindex="0"><span class="care-name">Teeth and gums</span><span class="care-line">A look inside, explained in plain words</span><img loading="lazy" src="https://images.unsplash.com/photo-1770836037949-c5e8db65aa86?w=700&h=520&q=75&auto=format&fit=crop" width="700" height="520" alt="A vet looking at a black dachshund's teeth" crossorigin="anonymous"></li>
+        <li class="care-row" tabindex="0"><span class="care-name">Scans</span><span class="care-line">When a closer look is needed</span><img loading="lazy" src="https://images.unsplash.com/photo-1770836037183-e0b4471fe2c0?w=700&h=520&q=75&auto=format&fit=crop" width="700" height="520" alt="A vet doing an ultrasound scan on a dog" crossorigin="anonymous"></li>
+        <li class="care-row" tabindex="0"><span class="care-name">After a procedure</span><span class="care-line">Cone fittings and check-backs</span><img loading="lazy" src="https://images.unsplash.com/photo-1759164955427-14ca448a839d?w=700&h=520&q=75&auto=format&fit=crop" width="700" height="520" alt="A cat wearing a cone, sitting on a stool outdoors" crossorigin="anonymous"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="patients" class="patients" aria-labelledby="patients-t">
+    <div class="wrap patients-head">
+      <h2 id="patients-t">Faces from the waiting room</h2>
+      <p class="sample-note">Stock photos from Unsplash, shown as examples. They are not Pawheight patients.</p>
+      <div class="wall-ctrl">
+        <button type="button" class="round-btn" data-wall="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="round-btn" data-wall="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="wall" id="wall" tabindex="0" aria-label="Photo strip, scroll sideways">
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A woman in a white shirt holding a brown tabby cat" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1599443015574-be5fe8a05783?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A small black dog wearing a plastic cone" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1700665537650-1bf37979aae0?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A man holding a small dog in a room" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1596272875729-ed2ff7d6d9c5?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A person holding a silver tabby cat" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1654895716780-b4664497420d?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A person holding a dog in their arms" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1630359486912-4b085e38f1e7?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="A white French bulldog in a blue and white polka dot shirt" crossorigin="anonymous"></figure>
+      <figure class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1772909694646-c9e5dde2f09c?w=640&h=800&q=75&auto=format&fit=crop" width="640" height="800" alt="Two dogs sniffing each other's noses" crossorigin="anonymous"></figure>
+    </div>
+  </section>
+
+  <section id="book" class="book" aria-labelledby="book-t">
+    <div class="wrap book-grid">
+      <div class="book-copy">
+        <h2 id="book-t">Fill in your pet's passport</h2>
+        <p>Four short pages, then the passport turns into a message you send yourself on WhatsApp or by email. Nothing is booked or paid here: it's a request, and the reply sets the time.</p>
+        <p class="sample-note">Concept site: requests go to Compass Digital, who built this page, not to a real clinic.</p>
+      </div>
+
+      <form id="passport" class="passport" action="#book" method="post" enctype="text/plain" novalidate>
+        <div class="leaf leaf-cover" data-leaf="0">
+          <p class="cover-small">Republic of good pets</p>
+          <p class="cover-title" translate="no">Pawheight</p>
+          <p class="cover-sub">Pet passport</p>
+          <svg class="cover-paw" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><circle cx="7" cy="13" r="3.2"/><circle cx="12.5" cy="8" r="3.2"/><circle cx="19.5" cy="8" r="3.2"/><circle cx="25" cy="13" r="3.2"/></svg>
+          <button type="button" class="btn btn-main" data-go="1">Open the passport</button>
+        </div>
+
+        <fieldset class="leaf" data-leaf="1">
+          <legend><span class="page-no">Page 1</span> The pet</legend>
+          <label class="field"><span>Pet's name</span><input name="pet" autocomplete="off" required placeholder="Biscuit…"></label>
+          <div class="field"><span id="sp-l">Species</span>
+            <div class="chips" role="radiogroup" aria-labelledby="sp-l">
+              <label class="chip"><input type="radio" name="species" value="Dog" required><span>Dog</span></label>
+              <label class="chip"><input type="radio" name="species" value="Cat"><span>Cat</span></label>
+              <label class="chip"><input type="radio" name="species" value="Rabbit"><span>Rabbit</span></label>
+              <label class="chip"><input type="radio" name="species" value="Bird"><span>Bird</span></label>
+              <label class="chip"><input type="radio" name="species" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <label class="field"><span>Age, roughly (optional)</span><input name="age" inputmode="text" autocomplete="off" placeholder="About 3 years…"></label>
+          <p class="err" aria-live="polite"></p>
+          <div class="leaf-nav"><button type="button" class="btn btn-quiet" data-go="0">Back</button><button type="button" class="btn btn-main" data-go="2">Next page</button></div>
+        </fieldset>
+
+        <fieldset class="leaf" data-leaf="2">
+          <legend><span class="page-no">Page 2</span> The human</legend>
+          <label class="field"><span>Your name</span><input name="owner" autocomplete="name" required placeholder="Your name…"></label>
+          <label class="field"><span>WhatsApp or phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="07X XXX XXXX…"></label>
+          <label class="field"><span>Email (optional)</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com…"></label>
+          <p class="err" aria-live="polite"></p>
+          <div class="leaf-nav"><button type="button" class="btn btn-quiet" data-go="1">Back</button><button type="button" class="btn btn-main" data-go="3">Next page</button></div>
+        </fieldset>
+
+        <fieldset class="leaf" data-leaf="3">
+          <legend><span class="page-no">Page 3</span> The reason</legend>
+          <div class="field"><span id="re-l">What's the visit for?</span>
+            <div class="chips" role="radiogroup" aria-labelledby="re-l">
+              <label class="chip"><input type="radio" name="reason" value="Check-up" required><span>Check-up</span></label>
+              <label class="chip"><input type="radio" name="reason" value="Vaccination"><span>Vaccination</span></label>
+              <label class="chip"><input type="radio" name="reason" value="Teeth"><span>Teeth</span></label>
+              <label class="chip"><input type="radio" name="reason" value="Skin or ears"><span>Skin or ears</span></label>
+              <label class="chip"><input type="radio" name="reason" value="After a procedure"><span>After a procedure</span></label>
+              <label class="chip"><input type="radio" name="reason" value="Something else"><span>Something else</span></label>
+            </div>
+          </div>
+          <label class="field"><span>Anything we should know (optional)</span><textarea name="notes" rows="3" placeholder="Scared of cars, eats everything…"></textarea></label>
+          <p class="urgent">If your pet is badly hurt or very unwell, call a vet now rather than sending a request.</p>
+          <p class="err" aria-live="polite"></p>
+          <div class="leaf-nav"><button type="button" class="btn btn-quiet" data-go="2">Back</button><button type="button" class="btn btn-main" data-go="4">Next page</button></div>
+        </fieldset>
+
+        <fieldset class="leaf" data-leaf="4">
+          <legend><span class="page-no">Page 4</span> The day</legend>
+          <label class="field"><span>Preferred day</span><input name="day" type="date" required></label>
+          <div class="field"><span id="tm-l">Part of the day</span>
+            <div class="chips" role="radiogroup" aria-labelledby="tm-l">
+              <label class="chip"><input type="radio" name="time" value="Morning" required><span>Morning</span></label>
+              <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+              <label class="chip"><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+            </div>
+          </div>
+          <p class="err" aria-live="polite"></p>
+          <div class="leaf-nav"><button type="button" class="btn btn-quiet" data-go="3">Back</button><button type="submit" class="btn btn-main">Stamp the passport</button></div>
+        </fieldset>
+
+        <div class="leaf leaf-done" data-leaf="5" aria-live="polite">
+          <p class="stamp" aria-hidden="true"><span>Request</span><span>ready</span></p>
+          <h3>Ready to send</h3>
+          <dl class="summary" id="summary"></dl>
+          <div class="send">
+            <a class="btn btn-main" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-quiet" id="send-mail" href="#">Send by email</a>
+          </div>
+          <p class="sample-note">You send the message yourself. Nothing is booked until a reply confirms a time.</p>
+          <button type="button" class="text-btn" data-go="1">Change something</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand" translate="no">Pawheight</p>
+      <p>A fictional vet clinic and a Compass Digital portfolio concept. Biscuit, the services and the passport are samples. Photos are free Unsplash stock, credited in CREDITS.md, and do not show a real Pawheight team, patient or building.</p>
+    </div>
+    <div>
+      <p class="foot-h">Talk to Compass Digital</p>
+      <ul class="contact">
+        <li><a data-contact="whatsapp" href="#">WhatsApp <span data-fill="whatsappDisplay">to be added</span></a></li>
+        <li><a data-contact="email" href="#"><span data-fill="email">to be added</span></a></li>
+        <li><span data-fill="address">to be added</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Photo credits</p>
+      <p class="credits">Unsplash photos by Max Bvp, Ja San Miguel, Karlo Tottoc, Alexander Mass, 2AM CREATIVES, Thức Trần, Parker Coffman, Priscilla Du Preez, Jonatan Bustos, Werzk Luuuuuuu, Anya Prygunova, Karsten Winegeart and Sou Jest.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
